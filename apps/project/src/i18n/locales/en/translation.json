@@ -11,5 +11,29 @@
   "feature_1": "Multi-language support",
   "feature_2": "Dark/Light theme mode",
   "feature_3": "Responsive design",
-  "footer_text": "© 2023 Frontier. All rights reserved."
+  "footer_text": "© 2023 Frontier. All rights reserved.",
+  "error": {
+    "title": "Something went wrong",
+    "subtitle": "Sorry, an unexpected error occurred.",
+    "reload": "Reload"
+  },
+  "notFound": {
+    "subtitle": "Sorry, the page you visited does not exist.",
+    "backHome": "Back to Home"
+  },
+  "offline": {
+    "message": "You are offline. Some features may not work."
+  },
+  "auth": {
+    "loginTitle": "Login",
+    "username": "Username",
+    "usernamePlaceholder": "Enter your username",
+    "usernameRequired": "Please enter your username",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "passwordRequired": "Please enter your password",
+    "loginButton": "Login",
+    "loginSuccess": "Login successful",
+    "loginFailed": "Login failed, please try again"
+  }
 }

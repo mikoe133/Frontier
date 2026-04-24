@@ -10,7 +10,13 @@
     "lint": "pnpm --recursive lint",
     "test": "pnpm --recursive test",
     "clean": "pnpm --recursive exec rimraf dist coverage node_modules/.cache",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "apps/project/**/*.{ts,tsx}": [
+      "bash -c 'cd apps/project && eslint --fix \"${@#apps/project/}\"' --"
+    ]
   },
   "keywords": [
     "monorepo",
@@ -21,6 +27,8 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
     "prettier": "^3.0.0",
     "rimraf": "^5.0.0"
   },
