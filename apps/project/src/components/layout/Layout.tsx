@@ -2,13 +2,14 @@
 import { Layout as AntdLayout } from 'antd';
 import { Outlet } from 'react-router-dom';
 import React from 'react';
+import OfflineBanner from '@/components/common/OfflineBanner';
 
-const { Content, Footer, Header} = AntdLayout;
+const { Content } = AntdLayout;
 
 const Layout: React.FC = () => {
     return (
         <AntdLayout className="w-screen h-screen flex flex-col !bg-transparent">
-            {/* 如果未来要加 Header 或 Footer，flex 布局能自动处理 */}
+            <OfflineBanner />
             <Content className="flex-1">
                 <Outlet />
             </Content>

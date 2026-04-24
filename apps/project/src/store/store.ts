@@ -2,16 +2,16 @@ import { persistStore, persistReducer } from 'redux-persist';
 import { configureStore } from '@reduxjs/toolkit'
 import storage from 'redux-persist/lib/storage';
 
-// util
-import getCurrentSessionId from '@/utils/getCurrentSessionId';
+// util（按需启用）
+// import getCurrentSessionId from '@/utils/getCurrentSessionId';
 
-//  sessionStorage
-import storageSession from 'redux-persist/lib/storage/session';
-//  IndexedDB 存储
-import createIdbStorage from 'redux-persist-indexeddb-storage';
-//  压缩转换
-import fflateTransform from "./config/persistTransform";
-import imgsTransform from "./config/imgTransform";
+//  sessionStorage（按需启用）
+// import storageSession from 'redux-persist/lib/storage/session';
+//  IndexedDB 存储（按需启用）
+// import createIdbStorage from 'redux-persist-indexeddb-storage';
+//  压缩转换（按需启用）
+// import fflateTransform from "./config/persistTransform";
+// import imgsTransform from "./config/imgTransform";
 
 
 // api
@@ -19,6 +19,7 @@ import imgsTransform from "./config/imgTransform";
 
 // slices
 import themeslice from './slices/themeSlice';
+import authReducer from './slices/authSlice';
 
 
 
@@ -26,32 +27,35 @@ import themeslice from './slices/themeSlice';
 import { useDispatch, useSelector, type TypedUseSelectorHook } from 'react-redux';
 import type { Storage } from 'redux-persist';
 
-const currentSessionId = getCurrentSessionId();
-// Create IndexedDB storage for resultslice
-const idbStorageForImgs = createIdbStorage(`imgslice_${currentSessionId}`, {
-  version: 1,
-  storeName: 'images',
-  description: `Session-scoped image storage (${currentSessionId})`,
-});
-const resultslicePersistConfig = {
-  key: 'img',
-  storage: idbStorageForImgs,
-  debug: true,
-  // transforms: [fflateTransform],
-  // transforms: [imgsTransform],
-};
+// 按需启用 IndexedDB 存储
+// const currentSessionId = getCurrentSessionId();
+// const idbStorageForImgs = createIdbStorage(`imgslice_${currentSessionId}`, {
+//   version: 1,
+//   storeName: 'images',
+//   description: `Session-scoped image storage (${currentSessionId})`,
+// });
+// 按需启用 img 持久化配置
+// const resultslicePersistConfig = {
+//   key: 'img',
+//   storage: idbStorageForImgs,
+//   debug: true,
+//   transforms: [fflateTransform],
+//   transforms: [imgsTransform],
+// };
 
 const createPersistConfig = (key: string, storageType?: Storage) => ({
   key,
   version: 1,
-  storage: storageType || storage,
+  storage: storageType ?? storage,
 });
 
 
 const themePersistConfig = createPersistConfig('theme');
-const parsedPersistConfig = createPersistConfig('parsed', storageSession);
+// const parsedPersistConfig = createPersistConfig('parsed', storageSession);
 
 const persistedThemeReducer = persistReducer(themePersistConfig, themeslice);
+const authPersistConfig = createPersistConfig('auth');
+const persistedAuthReducer = persistReducer(authPersistConfig, authReducer);
 
 
 
@@ -60,6 +64,7 @@ const persistedThemeReducer = persistReducer(themePersistConfig, themeslice);
 export const store = configureStore({
   reducer: {
     theme: persistedThemeReducer,
+    auth: persistedAuthReducer,
     // api
 
   },
